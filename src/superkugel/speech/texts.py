@@ -99,6 +99,10 @@ TEXTS: dict[str, tuple[str, str]] = {
     "hint_radio": ("Radio spielt Alexa selbst am besten. Ich mach dir Platz – sag dann einfach: Alexa, spiel Ö3.",
                    "Radio spielt Alexa selbst am besten. Ich mache Ihnen Platz – sagen Sie dann einfach: "
                    "Alexa, spiel Ö3."),
+    "hint_podcast": ("Podcasts spielt Alexa selbst am besten. Ich mach dir Platz – sag dann einfach: "
+                     "Alexa, spiel den Podcast, und dazu den Namen der Sendung.",
+                     "Podcasts spielt Alexa selbst am besten. Ich mache Ihnen Platz – sagen Sie dann einfach: "
+                     "Alexa, spiel den Podcast, und dazu den Namen der Sendung."),
     "hint_quiz": ("Rätsel macht Alexa selbst am besten. Ich mach dir Platz – sag dann einfach: "
                   "Alexa, stell mir ein Rätsel.",
                   "Rätsel macht Alexa selbst am besten. Ich mache Ihnen Platz – sagen Sie dann einfach: "

@@ -61,7 +61,8 @@ Personen und Namen schreibst du nie ins Werkzeug, nur Orte."""
 CURRENT_RULES = """Aktuelles:
 - Will sie Nachrichten oder Neuigkeiten hören, egal in welchen Worten, oder fragt sie danach, was es sonst noch \
 gibt: rufe nachrichten auf. Nennt sie einen Ort oder ein Thema, trag es ein, sonst bleiben die Felder leer. \
-Die Superkugel liest die Meldungen selbst vor; nenne nie selbst Meldungen und suche dafür nicht im Web.
+Die Superkugel liest die Meldungen selbst vor; nenne nie selbst Meldungen und suche dafür nicht im Web. \
+nachrichten ist nur für Neuigkeiten, nie für Podcasts, Sendungen oder Hörspiele.
 - Wetterfragen beantwortest du nur aus „Aktuelles“ im Datenteil, ohne Websuche. Das Wetter gilt für ihren Wohnort \
 (sag höchstens „laut Wettervorhersage“). Gibt es dort nichts Passendes, sag das ehrlich."""
 

@@ -103,6 +103,8 @@ def play_raw(services: Services, hi: HandlerInput, raw: str, started: float | No
     # („ARD Radio Tatort“ ist eine Sendung).
     if book is None and alexa_hints.is_radio(raw):
         return alexa_hints.radio(services, hi)
+    if book is None and alexa_hints.is_podcast(raw) and not alexa_hints.podcasts_ready(services):
+        return alexa_hints.podcast(services, hi)
     if book is None and not books:
         return end_with(services, hi, services.t("no_books"))
     if book is None and raw.strip() and services.params.mode() is Mode.NORMAL:

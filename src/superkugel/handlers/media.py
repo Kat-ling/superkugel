@@ -55,7 +55,21 @@ def play_show(services: Services, hi: HandlerInput, show: Show, newest: bool = F
                           services.t("show_latest", name=show.name, title=ep.title))
 
 
+def _alexa_does_podcasts(services: Services) -> bool:
+    from superkugel.handlers import alexa_hints
+
+    return not alexa_hints.podcasts_ready(services)
+
+
+def _podcast_hint(services: Services, hi: HandlerInput) -> Response:
+    from superkugel.handlers import alexa_hints
+
+    return alexa_hints.podcast(services, hi)
+
+
 def play_show_intent(services: Services, hi: HandlerInput) -> Response:
+    if _alexa_does_podcasts(services):
+        return _podcast_hint(services, hi)
     raw = slot(hi, "show")
     show = media.match_show(raw, _shows(services)) if raw else None
     if show:
@@ -68,6 +82,8 @@ def play_show_intent(services: Services, hi: HandlerInput) -> Response:
 
 
 def list_shows(services: Services, hi: HandlerInput) -> Response:
+    if _alexa_does_podcasts(services):
+        return _podcast_hint(services, hi)
     shows = _shows(services)
     if not shows:
         key = "no_shows" if services.params.podcast_index_credentials() else "no_shows_nosearch"
@@ -104,6 +120,8 @@ def search_media(services: Services, hi: HandlerInput, query: str, deadline: flo
         return keep_open(services, hi, services.t("search_what"), services.t("search_what"))
     creds = services.params.podcast_index_credentials()
     if not creds:
+        if _alexa_does_podcasts(services):
+            return _podcast_hint(services, hi)
         return keep_open(services, hi, services.t("search_unavailable"), None)
     if services.usage.media_searches_left() <= 0:
         log("media_search_limit_reached")

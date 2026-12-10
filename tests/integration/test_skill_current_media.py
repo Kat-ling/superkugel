@@ -192,6 +192,7 @@ def test_choose_by_spiel_die_erste(harness) -> None:
 
 
 def test_search_without_key_and_limit(harness) -> None:
+    add_show(harness)  # mit Lieblingssendung, aber ohne Suchschlüssel: ehrlicher Hinweis statt Alexa-Verweis
     r = harness.send(intent("SearchMediaIntent", {"query": "krimi"}, session={}))
     assert "suchen kann ich gerade nicht" in speech(r)
     h = make_harness(Settings(media_search_daily_limit=1, progressive_after_s=5))

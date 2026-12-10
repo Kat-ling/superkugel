@@ -63,6 +63,7 @@ Version 1.6.0: Reise-Stand `transit/trip.py` und Nachrichten-Vorrat `services/ne
 KI-Dolmetscher offen (`docs/plan-fahrplan-dialog.md`). Nachrichten-Interessen nur in samconfig (`NewsInterests`).
 Version 1.7.0: Minutensprung (`player.jump`) und „Buch von vorne“ mit Rückfrage bereitgestellt (Lambda), Interaction Model neu laden, Gerätetest offen.
 Version 1.7.1: Hörbuchstart der KI nur bei genanntem Buch, „weiter“ oder „Spiel …“, sonst Rückfrage (`audio.from_ai`), bereitgestellt (Lambda), Gerätetest offen.
+Version 1.7.2: Podcast-Sätze ohne eingerichtete Podcasts → Hinweis auf Alexa ohne KI (`alexa_hints.podcast`).
 Offene Punkte: `PROJECT_STATUS.md`, `docs/plan-tagesaktuell.md`.
 Persönliche Werte (Konto-IDs, Skill-ID, E-Mail, Name/Wohnort der Nutzerin) stehen nur in den lokal ignorierten
 Dateien `infra/samconfig.toml` und `.env` – nie ins Repository.

@@ -4,6 +4,13 @@
 31.10.2026 ausgeführt), live per Lambda-Aufruf getestet; Interaction Model in der Developer Console neu laden.** Version 1.4 (Fahrplanauskunft) bereitgestellt, Fahrplan gültig bis 12.12.2026, auf GitHub (Tag
 `v1.4.0`). Version 1.0 ist im Alltag auf einem Echo Dot 5 in Betrieb.
 
+## Version 1.7.2 (10.12.2026) – Podcasts an Alexa verweisen: gebaut, noch nicht bereitgestellt
+
+Gerätetest: „Welche Podcasts gibt es?“ las Nachrichten vor, weil die KI ohne Podcast-Werkzeug zu `nachrichten` griff.
+Solange keine Lieblingssendung und kein Podcast-Index-Schlüssel eingerichtet sind, bekommen Sätze mit „Podcast“,
+„Mediathek“ oder „Audiothek“ ohne KI einen Hinweis auf die normale Alexa (`alexa_hints.podcast`), ebenso die
+Podcast-Befehle. Prompt: `nachrichten` nie für Podcasts. Kein neuer Intent. Prüfpunkt 76.
+
 ## Version 1.7.1 (9.11.2026) – Hörbuch nur, wenn gewünscht: bereitgestellt, live per Lambda geprüft, Gerätetest offen
 
 Gerätetest am Wochenende: Die KI startete bei Fragen nach Podcasts oder bei Missverständnissen ein Hörbuch, weil

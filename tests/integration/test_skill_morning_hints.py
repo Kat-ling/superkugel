@@ -169,3 +169,48 @@ def test_ai_has_no_radio_or_reminder_tools_and_prompt_points_to_alexa() -> None:
     assert not names & {"play_radio", "set_reminder"}
     assert "Für Erinnerungen, Radio, Rätsel" in body["instructions"]
 
+
+# ------------------------------------------------------------------ Podcasts (1.7.2)
+def test_podcast_questions_get_alexa_hint_without_ai() -> None:
+    h = harness()
+    cases = [chat("ChatWelcheIntent", "podcasts gibt es"), chat("ChatIchIntent", "möchte einen Podcast hören"),
+             chat("ChatGibtEsIntent", "was in der ARD Mediathek"), chat("ChatHastDuIntent", "die Audiothek"),
+             intent("PlayAudiobookIntent", {"title": "einen podcast"}), intent("ListShowsIntent"),
+             intent("PlayShowIntent", {"show": "Kein Mucks"}), intent("SearchMediaIntent", {"query": "Schottland"})]
+    for event in cases:
+        r = h.send(event)
+        assert "Podcasts spielt Alexa" in speech(r) and ends_session(r) is True and not directives(r), event
+    assert h.openai.requests == []
+
+
+def test_podcast_hint_in_sie_form() -> None:
+    h = make_harness(Settings(address_form="sie"))
+    assert "sagen Sie dann einfach: Alexa, spiel den Podcast" in speech(h.send(chat("ChatWelcheIntent", "podcasts gibt es")))
+
+
+def test_words_that_only_look_like_podcasts_still_go_to_ai() -> None:
+    h = harness()
+    for query in ("Sendungen kommen heute im Fernsehen", "Nachrichten gibt es"):
+        h.openai.text("Gut.")
+        r = h.send(chat("ChatWelcheIntent", query))
+        assert "Podcasts spielt Alexa" not in speech(r)
+    assert len(h.openai.requests) == 2
+
+
+def test_podcasts_work_normally_once_they_are_set_up() -> None:
+    from superkugel.audiobooks import media
+
+    h = harness()
+    media.save_show(h.store, media.Show("kein-mucks", "Kein Mucks!", "https://feed.example/rss", episodes=[
+        media.Episode("e1", "Folge", "https://cdn.example/e1.mp3", 3_600_000, 1.0)]))
+    r = h.send(intent("ListShowsIntent"))
+    assert "Kein Mucks!" in speech(r)
+    h.openai.text("Du hast Kein Mucks.")
+    r = h.send(chat("ChatWelcheIntent", "podcasts gibt es"))
+    assert "Podcasts spielt Alexa" not in speech(r) and len(h.openai.requests) == 1
+
+
+def test_news_rule_excludes_podcasts() -> None:
+    from superkugel.conversation.prompt import CURRENT_RULES
+
+    assert "nie für Podcasts" in CURRENT_RULES

@@ -203,7 +203,7 @@ def _two_books(h) -> None:
 def test_ai_book_start_without_a_named_book_asks_first(harness) -> None:
     _two_books(harness)
     harness.openai.tool("tod-am-woerthersee", "Gern.")
-    r = harness.send(chat("ChatWelcheIntent", "podcasts gibt es"))
+    r = harness.send(chat("ChatHastDuIntent", "was zum hören für mich"))
     assert not r["response"].get("directives") and ends_session(r) is False
     assert "Tod am Wörthersee" in speech(r) and attrs(r)["pending"] == "play_book"
     r = harness.send(intent("AMAZON.YesIntent", session=attrs(r)))

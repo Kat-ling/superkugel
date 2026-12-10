@@ -208,10 +208,12 @@ def handle_chat_text(services: Services, hi: HandlerInput, text: str, started: f
     if mode is Mode.MAINTENANCE:
         return end_with(services, hi, services.t("maintenance"))
     attrs = session_attrs(hi)
-    from superkugel.handlers import transit
+    from superkugel.handlers import alexa_hints, transit
     from superkugel.transit import service as transit_service
     from superkugel.transit.ask import looks_like_transit, travel_dest
 
+    if alexa_hints.is_podcast(text) and not alexa_hints.podcasts_ready(services):
+        return alexa_hints.podcast(services, hi)  # ohne KI: sie hätte sonst Nachrichten oder ein Hörbuch gewählt
     if hi.request_envelope.session and hi.request_envelope.session.new:
         transit.restore_trip(services, hi)  # Frage öffnet die Sitzung direkt: Reise von vorhin gilt weiter
     if text.strip() and (transit.is_follow_up(hi, text) or looks_like_transit(text)
