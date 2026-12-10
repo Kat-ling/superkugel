@@ -4,7 +4,7 @@
 31.10.2026 ausgeführt), live per Lambda-Aufruf getestet; Interaction Model in der Developer Console neu laden.** Version 1.4 (Fahrplanauskunft) bereitgestellt, Fahrplan gültig bis 12.12.2026, auf GitHub (Tag
 `v1.4.0`). Version 1.0 ist im Alltag auf einem Echo Dot 5 in Betrieb.
 
-## Version 1.7.2 (10.12.2026) – Podcasts an Alexa verweisen: bereitgestellt, live per Lambda geprüft, Gerätetest offen
+## Version 1.7.2 (10.12.2026) – Podcasts an Alexa verweisen: bereitgestellt, am Echo bestätigt (10.12.2026)
 
 Gerätetest: „Welche Podcasts gibt es?“ las Nachrichten vor, weil die KI ohne Podcast-Werkzeug zu `nachrichten` griff.
 Solange keine Lieblingssendung und kein Podcast-Index-Schlüssel eingerichtet sind, bekommen Sätze mit „Podcast“,
