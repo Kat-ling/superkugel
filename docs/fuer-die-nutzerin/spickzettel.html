@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Superkugel – Spickzettel</title>
+<style>
+  @page { size: A4; margin: 9mm 11mm 8mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1d2430;
+    font-size: 11.6pt;
+    line-height: 1.28;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 188mm; height: 279mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  header { display: flex; align-items: baseline; justify-content: space-between;
+           border-bottom: 1.2mm solid #2f5d8a; padding-bottom: 1.6mm; }
+  h1 { font-size: 23pt; margin: 0; color: #2f5d8a; letter-spacing: .2pt; }
+  header span { font-size: 12pt; color: #55606e; }
+  .alexa { background: #fff2c4; border: .6mm solid #e3b23c; border-radius: 3mm; padding: 2.4mm 3.6mm; font-size: 12.4pt; }
+  .alexa b.big { font-size: 16pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; flex: 1; }
+  .box { border: .45mm solid #c9d3df; border-radius: 3mm; padding: 2.2mm 3.2mm 2.4mm; background: #fbfcfe; }
+  .box h2 { font-size: 14.6pt; margin: 0 0 1.4mm; color: #2f5d8a; display: flex; align-items: center; gap: 2mm; }
+  .num { display: inline-flex; width: 7mm; height: 7mm; border-radius: 50%; background: #2f5d8a; color: #fff;
+         font-size: 11pt; align-items: center; justify-content: center; flex: none; }
+  .say { font-weight: 700; font-size: 13.6pt; margin: .9mm 0; }
+  .say::before { content: "»"; color: #2f5d8a; margin-right: 1.2mm; }
+  .note { color: #4a5563; font-size: 11.4pt; margin: .6mm 0 0; }
+  .alexa-only { background: #eef6ee; border-color: #9cc79c; }
+  .alexa-only h2, .alexa-only .say::before { color: #2e6b35; }
+  .alexa-only .num { background: #2e6b35; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: .55mm 0; vertical-align: top; }
+  td.s { font-weight: 700; font-size: 13.2pt; white-space: nowrap; padding-right: 2.4mm; }
+  td.d { color: #4a5563; font-size: 11.2pt; }
+  .wide { grid-column: 1 / -1; }
+  footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.8pt;
+           border-top: .5mm solid #c9d3df; padding-top: 1.6mm; color: #4a5563; }
+  footer b.sos { color: #b3261e; font-size: 13pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Superkugel – Spickzettel</h1>
+    <span>neben den Lautsprecher legen</span>
+  </header>
+
+  <div class="alexa">
+    <b class="big">Redet sie zu lang? Einfach „Alexa“ sagen!</b>
+    Sie hört sofort auf und hört dir zu – gleich weiterreden: „Alexa … und wie wird das Wetter morgen?“
+  </div>
+
+  <div class="grid">
+
+    <section class="box">
+      <h2><span class="num">1</span>Ratschen</h2>
+      <p class="say">„Alexa, öffne Superkugel.“</p>
+      <p class="note">Dann einfach reden: „Sag mal …“</p>
+      <p class="say">„Wie bitte?“</p>
+      <p class="note">Sie sagt es noch einmal, langsamer.</p>
+    </section>
+
+    <section class="box">
+      <h2><span class="num">2</span>Hörbuch</h2>
+      <p class="say">„Alexa, sag Superkugel, spiel weiter.“</p>
+      <p class="say">„… spiel einen Krimi.“</p>
+      <p class="say">„… welche Hörbücher hab ich?“</p>
+      <p class="note">Oder den Titel sagen: „… spiel“ und dann den Namen des Buchs.</p>
+    </section>
+
+    <section class="box wide">
+      <h2><span class="num">3</span>Während das Hörbuch läuft</h2>
+      <table>
+        <tr><td class="s">„Alexa, Pause.“ – „Alexa, weiter.“</td><td class="d">die Stelle wird gemerkt</td></tr>
+        <tr><td class="s">„Alexa, zurück.“</td><td class="d">eine halbe Minute zurück</td></tr>
+        <tr><td class="s">„Alexa, sag Superkugel, zehn Minuten zurück.“</td><td class="d">auch „fünf Minuten vor“</td></tr>
+        <tr><td class="s">„Alexa, sag Superkugel, fang das Buch von vorne an.“</td><td class="d">sie fragt vorher nach</td></tr>
+      </table>
+    </section>
+
+    <section class="box">
+      <h2><span class="num">4</span>Neuigkeiten und Wetter</h2>
+      <p class="say">„Was gibt's Neues?“</p>
+      <p class="say">„Und was noch?“</p>
+      <p class="say">„Was gibt's Neues aus Kärnten?“</p>
+      <p class="say">„Wie wird das Wetter morgen?“</p>
+      <p class="note">Morgengruß: „Lass den Morgengruß weg.“ – „Mach den Morgengruß wieder.“</p>
+    </section>
+
+    <section class="box">
+      <h2><span class="num">5</span>Bus und Zug</h2>
+      <p class="say">„Alexa, frag Superkugel, wann fährt der nächste Bus?“</p>
+      <p class="say">„Ich möchte morgen in die Stadt fahren.“</p>
+      <p class="note">Danach: „Gegen zehn“ – „Und zurück?“ – „Genauer“ – „Und danach?“ – „Danke.“</p>
+    </section>
+
+    <section class="box wide alexa-only">
+      <h2><span class="num">6</span>Das macht Alexa selbst – ohne Superkugel</h2>
+      <table>
+        <tr><td class="s">„Alexa, spiel Ö3.“</td><td class="d">Radio, auch Ö1 oder FM4</td></tr>
+        <tr><td class="s">„Alexa, spiel den Podcast …“</td><td class="d">mit dem Namen der Sendung</td></tr>
+        <tr><td class="s">„Alexa, erinnere mich morgen um zehn an den Arzt.“</td><td class="d">Erinnerungen</td></tr>
+        <tr><td class="s">„Alexa, stell mir ein Rätsel.“</td><td class="d">Rätsel</td></tr>
+      </table>
+      <p class="note">Ist die Superkugel offen, macht sie kurz Platz – dann gleich nochmal „Alexa, …“</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <span><b>Schluss:</b> „Danke, das war's.“ – „Alexa, stopp“ beendet die Superkugel ganz.</span>
+    <b class="sos">Notfall: 144 oder 112</b>
+  </footer>
+
+</div>
+</body>
+</html>
